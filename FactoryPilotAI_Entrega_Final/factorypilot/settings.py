@@ -25,14 +25,14 @@ if not SECRET_KEY:
     raise ImproperlyConfigured('Configure una clave DJANGO_SECRET_KEY válida.')
 DEBUG = False
 EXTERNAL_HOST = (os.getenv('FACTORYPILOT_HOST') or os.getenv('CLOUDFLARE_HOST') or '').strip().lower()
-DEMO_PASSWORD = os.getenv('FACTORYPILOT_PASSWORD', '')
+PUBLIC_ACCESS = os.getenv('FACTORYPILOT_PUBLIC', '0') == '1'
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 CSRF_TRUSTED_ORIGINS = []
 if EXTERNAL_HOST:
     import re
     if not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', EXTERNAL_HOST) or '.' not in EXTERNAL_HOST:
         raise ImproperlyConfigured('FACTORYPILOT_HOST debe ser solo el dominio HTTPS, sin protocolo ni puerto.')
-    if len(DEMO_PASSWORD) < 12:
+    if not PUBLIC_ACCESS and len(DEMO_PASSWORD) < 12:
         raise ImproperlyConfigured('Para acceso externo configure FACTORYPILOT_PASSWORD (mínimo 12 caracteres).')
     ALLOWED_HOSTS.append(EXTERNAL_HOST)
     CSRF_TRUSTED_ORIGINS.append('https://' + EXTERNAL_HOST)
