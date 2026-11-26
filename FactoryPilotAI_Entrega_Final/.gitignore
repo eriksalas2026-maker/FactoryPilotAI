@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.django-secret
+.env
+.env.*
+*.log
+cloudflared-diag*
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
